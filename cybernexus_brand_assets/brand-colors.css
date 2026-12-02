@@ -1,0 +1,14 @@
+:root {
+  /* CYBERNEXUS core brand palette */
+  --cn-midnight: #0B1220;
+  --cn-navy: #111C32;
+  --cn-slate: #1E293B;
+  --cn-cyan: #22D3EE;
+  --cn-blue: #2563EB;
+  --cn-ice: #F8FAFC;
+  --cn-muted: #94A3B8;
+  --cn-border: #334155;
+  --cn-success: #16A34A;
+  --cn-warning: #F59E0B;
+  --cn-danger: #EF4444;
+}
