@@ -25,7 +25,7 @@
 | Cross-tenant access | Session-derived organisation ID, membership checks, scoped queries, negative integration tests |
 | Privilege escalation | Server-side role checks, no client role trust, immutable membership transitions |
 | Credential compromise | Argon2id passwords, secure cookies, session expiry, login auditing, reset rate limits |
-| SQL injection | Prisma parameterisation and Zod validation |
+| SQL injection | Parameterised `postgres` tagged queries and Zod validation |
 | XSS | React escaping, strict CSP, sanitised rich input |
 | CSRF | SameSite cookies and framework/authentication protections |
 | API abuse | Authentication, key revocation, request limits, payload limits |
@@ -39,3 +39,5 @@
 - The MVP is initially single-region and may not provide disaster recovery independently of the provider.
 - Real scanning, monitoring, cloud posture checks, and threat intelligence are not implemented until explicitly authorised integrations exist.
 - Rule-based detection is transparent and explainable; it does not claim machine learning.
+- The current deployment supports one configured organisation and a shared operator password, not separate accounts, memberships, or role-based access.
+- The ingestion key is configured as a server secret for the single workspace. Rotation workflows and distributed rate limiting are not implemented.

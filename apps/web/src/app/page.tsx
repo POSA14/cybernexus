@@ -53,6 +53,20 @@ function ConfigurationPage({ issues }: { issues: string[] }) {
   );
 }
 
+function NavigationIcon({ name }: { name: "overview" | "events" | "alerts" }) {
+  const icon = {
+    overview: <><rect x="3.5" y="3.5" width="7" height="7" rx="1" /><rect x="13.5" y="3.5" width="7" height="7" rx="1" /><rect x="3.5" y="13.5" width="7" height="7" rx="1" /><rect x="13.5" y="13.5" width="7" height="7" rx="1" /></>,
+    events: <><path d="M3 12h4l3-7 4 14 3-7h4" /><path d="M3 20h18" /></>,
+    alerts: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
+  }[name];
+
+  return (
+    <svg aria-hidden="true" className="nav-glyph" fill="none" height="17" viewBox="0 0 24 24" width="17">
+      {icon}
+    </svg>
+  );
+}
+
 function Severity({ severity }: { severity: SecurityEvent["severity"] }) {
   return <span className={`severity severity-${severity}`}>{severity}</span>;
 }
@@ -164,9 +178,9 @@ export default async function Home({ searchParams }: HomeProps) {
         <div className="workspace-label">WORKSPACE</div>
         <div className="workspace-name"><span className="workspace-dot" />{organisationName}</div>
         <nav className="primary-nav" aria-label="Workspace navigation">
-          <a className="nav-link active" href="#overview"><span className="nav-glyph">◫</span>Overview</a>
-          <a className="nav-link" href="#events"><span className="nav-glyph">≋</span>Events</a>
-          <a className="nav-link" href="#alerts"><span className="nav-glyph">◇</span>Alerts<span className="nav-count">{dashboard.summary.openAlerts}</span></a>
+          <a className="nav-link active" href="#overview"><NavigationIcon name="overview" />Overview</a>
+          <a className="nav-link" href="#events"><NavigationIcon name="events" />Events</a>
+          <a className="nav-link" href="#alerts"><NavigationIcon name="alerts" />Alerts<span className="nav-count">{dashboard.summary.openAlerts}</span></a>
         </nav>
         <div className="sidebar-bottom">
           <span className="workspace-label">DATA STATUS</span>

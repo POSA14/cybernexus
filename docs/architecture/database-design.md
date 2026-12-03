@@ -2,9 +2,9 @@
 
 ## Tenant boundary
 
-All business records owned by an organisation include `organisationId`. Prisma queries in application services must include both organisation context and, when applicable, ownership or membership constraints.
+All business records owned by an organisation include `organisation_id`. Application queries must include organisation context and, when applicable, ownership or membership constraints. Current queries use parameterised `postgres` tagged templates.
 
-## Core entities
+## Planned core entities
 
 - `User`: person identity and account status.
 - `Account`: external authentication provider account.
@@ -28,6 +28,13 @@ All business records owned by an organisation include `organisationId`. Prisma q
 - `BackgroundJob`: durable asynchronous work queue.
 - `Notification`: user-visible notification.
 
+## Currently implemented tables
+
+- `SecurityEvent`: organisation-scoped event received through the API or entered by an operator.
+- `Alert`: review item created transactionally for high and critical events.
+- `AuditLog`: records event creation and alert creation/state changes.
+- `schema_migrations`: applied SQL migration identifiers.
+
 ## Required constraints
 
 - Referential integrity with organisation-scoped foreign keys.
@@ -43,6 +50,6 @@ All business records owned by an organisation include `organisationId`. Prisma q
 - Never trust client organisation IDs or role claims.
 - Derive organisation and role from session membership.
 - Do not accept API keys containing plaintext secrets for later reuse.
-- Hash passwords with Argon2id.
+- Hash operator passwords with Argon2id.
 - Store API key hashes or fingerprints only.
 - Audit security-sensitive state transitions.
