@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SentinelX | CYBERNEXUS",
-  description: "CYBERNEXUS SentinelX security operations workspace. Demo interface with sample data only.",
+  description: "CYBERNEXUS SentinelX security operations workspace.",
   icons: { icon: "/cybernexus-favicon.svg" },
 };
 
