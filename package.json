@@ -1,0 +1,17 @@
+{
+  "name": "cybernexus",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace web",
+    "lint": "npm run lint --workspace web",
+    "build": "npm run build --workspace web",
+    "start": "npm run start --workspace web"
+  }
+}

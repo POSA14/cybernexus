@@ -2,7 +2,7 @@
 
 ## Status
 
-This is the Phase 0 blueprint. The current workspace contains only CYBERNEXUS brand assets. No application has been implemented yet.
+This document records the Phase 0 blueprint and the current implementation boundary. The repository now has an npm workspace containing `apps/web`, plus an initial responsive SentinelX dashboard. The dashboard is a UI demonstration with clearly identified sample data; no backend or live security monitoring is implemented.
 
 ## Architectural decision
 
@@ -11,28 +11,14 @@ CYBERNEXUS will use a modular monolith with Next.js App Router, PostgreSQL, and 
 ## Repository layout
 
 ```text
-apps/web/
-  app/
-  components/
-  features/
-  lib/
-  services/
-  styles/
-  types/
-packages/
-  database/
-  auth/
-  validation/
-  ui/
-  security/
-  types/
-  config/
-prisma/
-docs/
-tests/
-scripts/
-.github/workflows/
+apps/web/src/app/            Next.js App Router and SentinelX UI
+apps/web/public/             CYBERNEXUS web logo and favicon
+cybernexus_brand_assets/     Source brand assets
+docs/                        Product, architecture, and security documents
+packages/                    Shared modules, to be added when a real second consumer exists
 ```
+
+The npm workspace and root scripts are in place. Shared packages are intentionally deferred until there is concrete reuse; the initial app remains a modular monolith.
 
 ## Runtime layers
 
@@ -66,20 +52,14 @@ Versioned route handlers will use `/api/v1/...`. Responses use a common success/
 
 Initial implementation uses database-backed jobs for future work. A Next.js process will not be presented as continuous monitoring. Long-running processing will be delegated to a separate worker in a later phase.
 
-## Initial dependencies
+## Current application dependencies
 
 - Next.js 15.5.9
 - React 19
 - TypeScript 5
-- Tailwind CSS 3
-- Prisma 6
-- Auth.js 0.41
-- Zod
-- Lucide React
-- Recharts
-- Vitest
-- React Testing Library
-- Playwright
-- ESLint
+- Tailwind CSS 4
+- ESLint 9 and TypeScript 5
+
+The first UI milestone uses inline SVG icons and a small CSS chart, so it does not add an icon or chart package. Prisma, authentication, validation, and automated test dependencies are deferred until their implementation phases. Reconcile this list with the lockfile whenever dependencies are added or changed.
 
 Docker is not currently installed, but Docker Compose will be provided for developers who want local PostgreSQL. Neon remains the production database target.

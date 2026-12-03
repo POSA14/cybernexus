@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+ <style>.word{font-family:Inter,Arial,sans-serif;font-weight:750;letter-spacing:1px}</style>
+</defs>
+<g transform="translate(42 25)">
+ <path d="M118 10 220 48v77c0 76-42 124-102 158C58 249 16 201 16 125V48Z" fill="none" stroke="url(#g)" stroke-width="15" stroke-linejoin="round"/>
+ <path d="M118 59 179 82v45c0 43-22 73-61 98-39-25-61-55-61-98V82Z" fill="none" stroke="url(#g)" stroke-width="12" stroke-linejoin="round"/>
+ <path d="M118 105h39l17 15h26M118 139h55l16 15h11M118 173h35l16 15h31" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="207" cy="120" r="8" fill="#0B1220" stroke="#22D3EE" stroke-width="7"/><circle cx="200" cy="154" r="8" fill="#0B1220" stroke="#22D3EE" stroke-width="7"/><circle cx="200" cy="188" r="8" fill="#0B1220" stroke="#22D3EE" stroke-width="7"/>
+</g>
+<text x="320" y="164" font-size="92" class="word" fill="#F8FAFC">CYBER</text><text x="650" y="164" font-size="92" class="word" fill="#2563EB">NEXUS</text>
+<path d="M324 202H1050" stroke="#334155" stroke-width="2"/>
+<text x="326" y="247" font-family="Inter,Arial,sans-serif" font-size="24" letter-spacing="9" fill="#94A3B8">SECURE  •  MONITOR  •  INNOVATE</text>
+</svg>
