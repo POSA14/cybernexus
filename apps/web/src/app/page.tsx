@@ -9,6 +9,8 @@ export const metadata = {
   title: "Security operations | SentinelX",
 };
 
+export const dynamic = "force-dynamic";
+
 type HomeProps = {
   searchParams: Promise<{ notice?: string }>;
 };
