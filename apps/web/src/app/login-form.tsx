@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
 
@@ -11,9 +12,14 @@ export function LoginForm() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="login-title">
-        <div className="brand-lockup">
-          <span className="brand-mark">C</span>
-          <span>CYBERNEXUS <b>/</b> SENTINELX</span>
+        <div className="brand-banner">
+          <Image
+            alt="CYBERNEXUS — Secure, Monitor, Innovate"
+            height={320}
+            priority
+            src="/cybernexus-logo.svg"
+            width={1200}
+          />
         </div>
         <p className="section-kicker">SECURITY OPERATIONS</p>
         <h1 id="login-title">Sign in to your workspace</h1>

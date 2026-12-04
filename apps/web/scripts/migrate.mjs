@@ -1,8 +1,9 @@
 import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { loadEnvConfig } from "@next/env";
+import nextEnv from "@next/env";
 import postgres from "postgres";
 
+const { loadEnvConfig } = nextEnv;
 loadEnvConfig(fileURLToPath(new URL("../", import.meta.url)));
 
 const connectionString = process.env.DATABASE_URL;

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { logout } from "./actions";
 import { EventForm } from "./event-form";
 import { LoginForm } from "./login-form";
@@ -29,9 +30,14 @@ function ConfigurationPage({ issues }: { issues: string[] }) {
   return (
     <main className="setup-page">
       <section className="setup-card">
-        <div className="brand-lockup">
-          <span className="brand-mark">C</span>
-          <span>CYBERNEXUS <b>/</b> SENTINELX</span>
+        <div className="brand-banner">
+          <Image
+            alt="CYBERNEXUS — Secure, Monitor, Innovate"
+            height={320}
+            priority
+            src="/cybernexus-logo.svg"
+            width={1200}
+          />
         </div>
         <p className="section-kicker">INSTALLATION</p>
         <h1>Connect your workspace</h1>
@@ -172,8 +178,15 @@ export default async function Home({ searchParams }: HomeProps) {
     <div className="app-shell">
       <aside className="sidebar">
         <a className="brand-lockup" href="#overview" aria-label="SentinelX overview">
-          <span className="brand-mark">C</span>
-          <span>CYBERNEXUS <b>/</b> SENTINELX</span>
+          <span className="brand-banner">
+            <Image
+              alt="CYBERNEXUS — Secure, Monitor, Innovate"
+              height={320}
+              priority
+              src="/cybernexus-logo.svg"
+              width={1200}
+            />
+          </span>
         </a>
         <div className="workspace-label">WORKSPACE</div>
         <div className="workspace-name"><span className="workspace-dot" />{organisationName}</div>
