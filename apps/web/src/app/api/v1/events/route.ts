@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createSecurityEvent, eventSchema } from "@/lib/events";
+import { isUsableSecret } from "@/lib/session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,7 +45,7 @@ async function readJsonBody(request: NextRequest): Promise<unknown> {
 function hasValidApiKey(request: NextRequest): boolean {
   const expected = process.env.SENTINELX_INGESTION_API_KEY;
   const authorization = request.headers.get("authorization");
-  if (!expected || !authorization?.startsWith("Bearer ")) return false;
+  if (!isUsableSecret(expected) || !authorization?.startsWith("Bearer ")) return false;
 
   const supplied = Buffer.from(authorization.slice(7));
   const configured = Buffer.from(expected);
@@ -52,7 +53,7 @@ function hasValidApiKey(request: NextRequest): boolean {
 }
 
 export async function POST(request: NextRequest) {
-  if (!process.env.SENTINELX_INGESTION_API_KEY) {
+  if (!isUsableSecret(process.env.SENTINELX_INGESTION_API_KEY)) {
     return NextResponse.json({ error: "Event ingestion is not configured." }, { status: 503 });
   }
   if (!hasValidApiKey(request)) {

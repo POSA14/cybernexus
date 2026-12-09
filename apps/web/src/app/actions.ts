@@ -31,7 +31,7 @@ export async function login(_previousState: LoginState, formData: FormData): Pro
 
 export async function logout(): Promise<void> {
   const session = await getOperatorSession();
-  session.destroy();
+  await session.destroy();
   redirect("/");
 }
 
