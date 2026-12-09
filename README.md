@@ -50,7 +50,7 @@ Run commands from the repository root.
      npm.cmd run auth:hash --workspace web
      ```
 
-     Put the resulting `$argon2id$...` value in `SENTINELX_OPERATOR_PASSWORD_HASH`. Store the generated secrets securely and never commit `.env.local`.
+     Put the resulting `$argon2id$...` value in `SENTINELX_OPERATOR_PASSWORD_HASH`. In `.env.local`, prefix each `$` in the hash with a backslash (for example, `\$argon2id\$...`) so Next.js does not expand it as an environment variable. Store the generated secrets securely and never commit `.env.local`.
 
 3. Apply the database schema:
 
